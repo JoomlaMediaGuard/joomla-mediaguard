@@ -156,9 +156,9 @@ th.mediaguard-parent-directory::before,
 
 /* SECTION C: DEBUGGER */
 /*
-State 1: Default (for popups / modals / iframes within the article editor)
-The debugger is fixed to the bottom of the window.
-This ensures that, within a modal window, it stays aligned with the bottom bar, remains immediately visible, and does not create any extra margins.
+   State 1: Default (for popups / modals / iframes within the article editor)
+   The debugger is fixed to the bottom of the window.
+   This ensures that, within a modal window, it stays aligned with the bottom bar, remains immediately visible, and does not create any extra margins.
 */
 #mediaguard-advanced-debugger {
 	position: fixed !important;
@@ -171,9 +171,9 @@ This ensures that, within a modal window, it stays aligned with the bottom bar, 
 }
 
 /*
-State 2: for the administrative backend only (Atum template)
-If the page loads in a full component view (where the <body> element has the default .com_media class) and the structure is not a Joomla modal window,
-the bar is positioned below the last row of tiles, with a safe margin of 30px.
+   State 2: for the administrative backend only (Atum template)
+   If the page loads in a full component view (where the <body> element has the default .com_media class) and the structure is not a Joomla modal window,
+   the bar is positioned below the last row of tiles, with a safe margin of 30px.
 */
 body.com_media:not(.view-images):not(.modal-body) #mediaguard-advanced-debugger {
 	position: relative !important;
@@ -184,4 +184,68 @@ body.com_media:not(.view-images):not(.modal-body) #mediaguard-advanced-debugger 
 	margin-bottom: 20px !important;
 	clear: both !important;
 	display: block !important;
+}
+
+/* SECTION D: TIMEOUT / CONFIGURATION ERROR NOTICE MODAL since (v1.1.0) */
+
+#mediaguard-timeout-overlay {
+	position: fixed !important;
+	inset: 0 !important;
+	background: rgba(15, 23, 42, 0.65) !important;
+	z-index: 999999 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 16px !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+.mediaguard-timeout-modal {
+	background: #ffffff !important;
+	color: #1e293b !important;
+	max-width: 440px !important;
+	width: 100% !important;
+	border-radius: 8px !important;
+	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25) !important;
+	border-top: 5px solid #dc2626 !important;
+	padding: 22px 24px !important;
+	text-align: left !important;
+	box-sizing: border-box !important;
+}
+
+.mediaguard-timeout-title {
+	margin: 0 0 10px 0 !important;
+	font-size: 17px !important;
+	font-weight: 700 !important;
+	color: #991b1b !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+}
+
+.mediaguard-timeout-body {
+	margin: 0 0 18px 0 !important;
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+	color: #334155 !important;
+}
+
+.mediaguard-timeout-footer {
+	display: flex !important;
+	justify-content: flex-end !important;
+}
+
+.mediaguard-timeout-btn {
+	background: #dc2626 !important;
+	color: #ffffff !important;
+	border: none !important;
+	border-radius: 5px !important;
+	padding: 8px 22px !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	cursor: pointer !important;
+}
+
+.mediaguard-timeout-btn:hover {
+	background: #b91c1c !important;
 }

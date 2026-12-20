@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>MediaGuard - JED Logo Generator (1200x525)</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0b1120;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        h1 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        .canvas-wrapper {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            max-width: 100%;
+            line-height: 0;
+        }
+        svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .btn-download {
+            margin-top: 24px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+        .btn-download:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>MediaGuard for Joomla - JED Logo Generator (1200 × 525 px)</h1>
+
+    <div class="canvas-wrapper">
+        <svg id="logoSvg" xmlns="http://w3.org" width="1200" height="525" viewBox="0 0 1200 525">
+            <defs>
+                <!-- Główne tło -->
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0f172a"/>
+                    <stop offset="55%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#172554"/>
+                </linearGradient>
+
+                <!-- Poświata za ikoną -->
+                <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                </radialGradient>
+
+                <!-- Gradient folderu -->
+                <linearGradient id="folderBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#2563eb"/>
+                    <stop offset="100%" stop-color="#1d4ed8"/>
+                </linearGradient>
+                <linearGradient id="folderFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3b82f6"/>
+                    <stop offset="100%" stop-color="#1e40af"/>
+                </linearGradient>
+
+                <!-- Gradient tarczy -->
+                <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#047857"/>
+                </linearGradient>
+
+                <!-- Gradient złotej kłódki -->
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fbbf24"/>
+                    <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+
+                <!-- Siatka w tle -->
+                <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+                </pattern>
+            </defs>
+
+            <!-- Tło -->
+            <rect width="1200" height="525" fill="url(#bgGrad)"/>
+            <rect width="1200" height="525" fill="url(#gridPattern)"/>
+
+            <!-- Subtelne okręgi dekoracyjne po prawej -->
+            <circle cx="1150" cy="60" r="240" fill="none" stroke="#3b82f6" stroke-opacity="0.08" stroke-width="2"/>
+            <circle cx="1150" cy="60" r="320" fill="none" stroke="#3b82f6" stroke-opacity="0.05" stroke-width="2"/>
+
+            <!-- Poświata za ikoną po lewej -->
+            <circle cx="255" cy="262" r="210" fill="url(#glowGrad)"/>
+
+            <!-- GRUPA IKONY (Folder Mediów + Zdjęcie + Tarcza z Kłódką) -->
+            <g transform="translate(115, 130)">
+                <!-- Tylna część folderu -->
+                <path d="M 16 28 C 16 14 27 4 41 4 L 105 4 C 115 4 123 9 128 17 L 138 32 L 244 32 C 258 32 268 42 268 56 L 268 205 C 268 219 258 230 244 230 L 41 230 C 27 230 16 219 16 205 Z" fill="url(#folderBackGrad)"/>
+
+                <!-- Karta podglądu zdjęcia wystająca z folderu -->
+                <rect x="44" y="46" width="196" height="125" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <!-- Niebo w obrazku -->
+                <rect x="54" y="56" width="176" height="90" rx="6" fill="#dbeafe"/>
+                <!-- Słońce w obrazku -->
+                <circle cx="90" cy="82" r="13" fill="#f59e0b"/>
+                <!-- Góry w obrazku -->
+                <polygon points="54,146 112,92 162,146" fill="#60a5fa"/>
+                <polygon points="122,146 172,102 230,146" fill="#2563eb"/>
+
+                <!-- Przednia klapa folderu -->
+                <path d="M 10 92 C 10 80 20 70 32 70 L 252 70 C 264 70 274 80 274 92 L 264 212 C 263 224 253 234 241 234 L 43 234 C 31 234 21 224 20 212 Z" fill="url(#folderFrontGrad)" stroke="#60a5fa" stroke-width="1.5" stroke-opacity="0.5"/>
+
+                <!-- Tarcza bezpieczeństwa w prawym dolnym rogu folderu -->
+                <g transform="translate(175, 118)">
+                    <!-- Cień tarczy -->
+                    <path d="M 55 4 L 106 24 L 106 68 C 106 105 83 134 55 148 C 27 134 4 105 4 68 L 4 24 Z" fill="#0f172a" opacity="0.45" transform="translate(4, 6)"/>
+                    <!-- Główny kształt tarczy -->
+                    <path d="M 55 4 L 106 24 L 106 68 C 106 105 83 134 55 148 C 27 134 4 105 4 68 L 4 24 Z" fill="url(#shieldGrad)" stroke="#ecfdf5" stroke-width="4"/>
+
+                    <!-- Złota kłódka wewnątrz tarczy -->
+                    <g transform="translate(33, 40)">
+                        <!-- Pałąk kłódki -->
+                        <path d="M 10 26 L 10 16 C 10 8 15 3 22 3 C 29 3 34 8 34 16 L 34 26" fill="none" stroke="#fef3c7" stroke-width="5.5" stroke-linecap="round"/>
+                        <!-- Korpus kłódki -->
+                        <rect x="4" y="24" width="36" height="30" rx="6" fill="url(#goldGrad)" stroke="#fef3c7" stroke-width="2"/>
+                        <!-- Dziurka od klucza -->
+                        <circle cx="22" cy="36" r="3.5" fill="#78350f"/>
+                        <path d="M 22 38 L 22 45" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                </g>
+            </g>
+
+            <!-- PRAWA STRONA: Tekst i odznaki -->
+            <g transform="translate(445, 165)">
+                <!-- Nadtytuł -->
+                <text x="2" y="0" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3.5" fill="#60a5fa">
+                    JOOMLA SYSTEM PLUGIN
+                </text>
+
+                <!-- Główna nazwa wtyczki -->
+                <text x="0" y="76" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="86" font-weight="800" fill="#ffffff" letter-spacing="-1">
+                    Media<tspan fill="#38bdf8">Guard</tspan>
+                </text>
+
+                <!-- Podtytuł -->
+                <text x="2" y="124" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="400" fill="#cbd5e1">
+                    Directory &amp; Asset Protection for Media Manager
+                </text>
+
+                <!-- Pigułki z kluczowymi funkcjami -->
+                <g transform="translate(0, 162)">
+                    <!-- Pigułka 1 -->
+                    <rect x="0" y="0" width="185" height="38" rx="19" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+                    <text x="92" y="24" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#e0f2fe" text-anchor="middle">
+                        🔒 REST API Shield
+                    </text>
+
+                    <!-- Pigułka 2 -->
+                    <rect x="200" y="0" width="195" height="38" rx="19" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+                    <text x="297" y="24" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#d1fae5" text-anchor="middle">
+                        🛡️ Dual-Layer Lock
+                    </text>
+
+                    <!-- Pigułka 3 -->
+                    <rect x="410" y="0" width="175" height="38" rx="19" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="497" y="24" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f1f5f9" text-anchor="middle">
+                        Joomla 5 &amp; 6
+                    </text>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <button class="btn-download" id="downloadBtn">⬇ Pobierz gotowe logo PNG (1200 × 525 px)</button>
+
+    <canvas id="exportCanvas" width="1200" height="525" style="display:none;"></canvas>
+
+    <script>
+        document.getElementById('downloadBtn').addEventListener('click', function () {
+            const svg = document.getElementById('logoSvg');
+            const canvas = document.getElementById('exportCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const serializer = new XMLSerializer();
+            const svgString = serializer.serializeToString(svg);
+            const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+
+            const img = new Image();
+            img.onload = function () {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, 1200, 525);
+                URL.revokeObjectURL(url);
+
+                const pngUrl = canvas.toDataURL('image/png');
+                const downloadLink = document.createElement('a');
+                downloadLink.href = pngUrl;
+                downloadLink.download = 'mediaguard-jed-logo-1200x525.png';
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+            };
+            img.src = url;
+        });
+    </script>
+</body>
+</html>

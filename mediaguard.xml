@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="plugin" group="system" version="4.0" method="upgrade">
 	<name>System - MediaGuard</name>
-	<author>Marek Gajdziński, Gemini AI</author>
+	<author>Marek Gajdziński</author>
 	<authorEmail>joomla.mediaguard@gmail.com</authorEmail>
 	<authorUrl>https://github.com/JoomlaMediaGuard/joomla-mediaguard</authorUrl>
-	<creationDate>20-11-2026</creationDate>
+	<creationDate>2026-12-20</creationDate>
 	<copyright>(C) 2026 Marek Gajdziński</copyright>
 	<license>GNU General Public License version 2 or later</license>
-	<version>1.0.3</version>
+	<version>1.1.0</version>
 	<description>PLG_SYSTEM_MEDIAGUARD_XML_DESCRIPTION</description>
 
 	<namespace path="src">JoomlaMediaGuard\Plugin\System\Mediaguard</namespace>
 
 	<files>
-		<filename plugin="mediaguard">mediaguard.php</filename>
+		<folder plugin="mediaguard">services</folder>
 		<folder>src</folder>
-		<folder>services</folder>
 		<folder>media</folder>
 		<folder>language</folder>
 	</files>
@@ -24,9 +23,30 @@
 		<fields name="params">
 			<fieldset name="basic">
 				<field name="protected_folders" type="textarea" label="PLG_SYSTEM_MEDIAGUARD_FIELD_FOLDERS_LABEL" description="PLG_SYSTEM_MEDIAGUARD_FIELD_FOLDERS_DESC" default="images/layout" rows="6" cols="40" required="true"/>
+				
 				<field name="alert_text" type="text" label="PLG_SYSTEM_MEDIAGUARD_FIELD_ALERT_LABEL" description="PLG_SYSTEM_MEDIAGUARD_FIELD_ALERT_DESC" hint="PLG_SYSTEM_MEDIAGUARD_ALERT_PROTECTED" size="40"/>
-				<field name="allowed_groups" type="text" label="PLG_SYSTEM_MEDIAGUARD_FIELD_GROUPS_LABEL" description="PLG_SYSTEM_MEDIAGUARD_FIELD_GROUPS_DESC" default="5,6,7" size="40" required="true"/>
-				<field name="debug_mode" type="list" label="PLG_SYSTEM_MEDIAGUARD_FIELD_DEBUG_LABEL" description="PLG_SYSTEM_MEDIAGUARD_FIELD_DEBUG_DESC" default="0">
+                <field
+                    name="allowed_groups"
+                    type="usergrouplist"
+                    label="PLG_SYSTEM_MEDIAGUARD_FIELD_GROUPS_LABEL"
+                    description="PLG_SYSTEM_MEDIAGUARD_FIELD_GROUPS_DESC"
+                    multiple="true"
+                    layout="joomla.form.field.list-fancy-select"
+                    validate="options"
+					allowempty="true"
+                    message="PLG_SYSTEM_MEDIAGUARD_FIELD_GROUPS_ERROR"
+                />
+				
+                <field
+                    name="debug_mode"
+                    type="radio"
+                    label="PLG_SYSTEM_MEDIAGUARD_FIELD_DEBUG_LABEL"
+                    description="PLG_SYSTEM_MEDIAGUARD_FIELD_DEBUG_DESC"
+                    validate="options"
+                    message="PLG_SYSTEM_MEDIAGUARD_FIELD_DEBUG_DESC_ERROR"
+                    default="0"
+                    class="btn-group btn-group-yesno"
+                >
 					<option value="1">JYES</option>
 					<option value="0">JNO</option>
 				</field>

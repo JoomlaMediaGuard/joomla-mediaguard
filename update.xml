@@ -6,15 +6,17 @@
 		<element>mediaguard</element>
 		<type>plugin</type>
 		<folder>system</folder>
-		<client>administrator</client>
-		<version>1.0.3</version>
+		<client>site</client>
+		<version>1.1.0</version>
 		<infourl>https://github.com/JoomlaMediaGuard/joomla-mediaguard</infourl>
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/JoomlaMediaGuard/joomla-mediaguard/releases/latest/download/mediaguard.zip</downloadurl>
+			<sha256>090ed64aeaf7d90591d449b6768ba0567707d7003a18e3ddcb66c63d7172c9fd</sha256>
 		</downloads>
 		<tags>
 			<tag>stable</tag>
 		</tags>
-		<targetplatform name="joomla" version="5|6"/>
+		<targetplatform name="joomla" version="(5|6)\.[0-9]+"/>
+		<php_minimum>8.1.0</php_minimum>
 	</update>
 </updates>

@@ -5,7 +5,8 @@ build.sh
 # Wyjściowe pliki archiwów (powstają lokalnie lub na zewnątrz)
 *.zip
 
-# Pliki tymczasowe systemu Windows i OneDrive
+# Pliki tymczasowe systemu macOS, Windows i OneDrive
+.DS_Store
 Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/

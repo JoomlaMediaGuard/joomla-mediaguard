@@ -13,12 +13,20 @@ namespace JoomlaMediaGuard\Plugin\System\Mediaguard\Extension;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Plugin\CMSPlugin;
-use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\Event\SubscriberInterface;
 
-class Mediaguard extends CMSPlugin
+class Mediaguard extends CMSPlugin implements SubscriberInterface
 {
+	// Register the plugin's public methods with Joomla system events.
+	public static function getSubscribedEvents(): array
+	{
+		return [
+			'onAfterRoute'         => 'onAfterRoute',
+			'onBeforeCompileHead'  => 'onBeforeCompileHead',
+		];
+	}
+
 	// Plugin configuration array cached in RAM
 	private $mgConfig = null;
 
@@ -31,27 +39,28 @@ class Mediaguard extends CMSPlugin
 		}
 
 		// ---- 1. PROCESSING AND SYNTAX VALIDATION OF DEFINED PROTECTED FOLDERS
-
 		// Retrieve the text containing defined protected folders from the database.
 		$rawFoldersText = $this->params->get('protected_folders', '');
 
 		// Convert the text into an array consisting of individual lines.
 		$foldersLines = explode("\n", str_replace("\r", "", $rawFoldersText));
+
 		$rawFoldersArray = [];
 
 		// Flag to track folder path syntax validity.
 		$isFoldersSyntaxValid = true;
-		foreach ($foldersLines as $line) {
-			$trimmed = trim($line);
 
+		foreach ($foldersLines as $line) {
+
+			$trimmed = trim($line);
 			if (!empty($trimmed)) {
 				// Check if the line contains only allowed, safe path characters: letters, numbers, slashes (/, \), hyphens (-), underscores (_), spaces, and dots (.).
 				if (!preg_match('/^[a-zA-Z0-9\/\\\\\._ -]+$/', $trimmed)) {
 					$isFoldersSyntaxValid = false;
 				}
-
 				$folder = str_replace('\\', '/', $trimmed);
 				$folder = trim($folder, '/');
+
 				$parts = explode('/', $folder);
 				$rootAdapter = array_shift($parts);
 				$subPath = implode('/', $parts);
@@ -69,23 +78,33 @@ class Mediaguard extends CMSPlugin
 		$rawFoldersArray = array_values(array_filter($rawFoldersArray));
 
 		// ---- 2. PROCESSING AND SYNTAX VALIDATION OF DEFINED EXEMPT GROUPS
-
-		// Retrieve and clean the raw string (whitelist of groups) from the Joomla database.
-		$processedGroupsText = trim($this->params->get('allowed_groups', ''));
-		if (substr($processedGroupsText, -1) === ',') {
-			$processedGroupsText = substr($processedGroupsText, 0, -1);
-			$processedGroupsText = trim($processedGroupsText);
-		}
-
-		// Check the syntax validity of the defined groups that are exempt from restrictions (whitelist). Accepted formats include "1,2,9" or "1, 2, 9" (allowing for spaces after commas).
-		$isGroupsSyntaxValid = (bool) preg_match('/^[1-9][0-9]*(\s*,\s*[1-9][0-9]*)*$/', $processedGroupsText);
 		$cleanGroupsArray = [];
+		$isGroupsSyntaxValid = true;
 
-		// If the syntax is valid, parse the string into a clean array of numbers.
-		if ($isGroupsSyntaxValid && $processedGroupsText !== '') {
-			$groupsParts = explode(',', $processedGroupsText);
-			foreach ($groupsParts as $part) {
-				$cleanGroupsArray[] = (int)$part;
+		// Retrieve raw allowed groups value (whitelist of groups) from the Joomla database.
+		$rawAllowedGroups = $this->params->get('allowed_groups', []);
+
+		if (is_array($rawAllowedGroups)) {
+			// New data format from the Joomla selector following the 1.1.0 update (an array, e.g., ["5", "6", "7"]).
+			$cleanGroupsArray = array_map('intval', $rawAllowedGroups);
+			$cleanGroupsArray = array_values(array_unique(array_filter($cleanGroupsArray, static fn(int $id): bool => $id > 0)));
+			sort($cleanGroupsArray, SORT_NUMERIC);
+
+		} elseif (is_string($rawAllowedGroups)) {
+			// Backward compatibility – old format from before the 1.1.0 update (a string of characters, e.g., "5, 6, 7,").
+			$processedGroupsText = rtrim(trim($rawAllowedGroups), ", \t\n\r\0\x0B");
+
+			if ($processedGroupsText !== '') {
+				// Check the syntax validity of the defined groups that are exempt from restrictions (whitelist). Accepted formats include "1,2,9" or "1, 2, 9" (allowing for spaces after commas).
+				$isGroupsSyntaxValid = (bool) preg_match('/^[1-9][0-9]*(\s*,\s*[1-9][0-9]*)*$/', $processedGroupsText);
+
+				if ($isGroupsSyntaxValid) {
+					// If the syntax is valid, parse the string into a clean array of numbers.
+					$groupsParts = explode(',', $processedGroupsText);
+					$cleanGroupsArray = array_map('intval', $groupsParts);
+					$cleanGroupsArray = array_values(array_unique($cleanGroupsArray));
+					sort($cleanGroupsArray, SORT_NUMERIC);
+				}
 			}
 		}
 
@@ -103,6 +122,7 @@ class Mediaguard extends CMSPlugin
 		// Verify the physical existence of the files within the dedicated 'media' subfolder.
 		$jsExists  = file_exists($pluginPath . $mediaSubPath . 'mediaguard.js');
 		$cssExists = file_exists($pluginPath . $mediaSubPath . 'mediaguard.css');
+
 
 		if (!$jsExists || !$cssExists) {
 			// Prepare the content for a 500 error message.
@@ -124,8 +144,8 @@ class Mediaguard extends CMSPlugin
 
 		$isConfigError = false;
 
-		// Validate that parameters exist and no syntax errors were flagged.
-		if (empty($rawFoldersArray) || empty($cleanGroupsArray) || !$isGroupsSyntaxValid || !$isFoldersSyntaxValid) {
+		// Validate that the protected folders have been correctly defined in the configuration and no syntax errors were flagged.
+		if (empty($rawFoldersArray) || !$isGroupsSyntaxValid || !$isFoldersSyntaxValid) {
 			$isConfigError = true;
 		} else {
 			$isConfigError = false;
@@ -135,11 +155,11 @@ class Mediaguard extends CMSPlugin
 
 		// Retrieve the alert content defined in the configuration from the database.
 		$alertText = trim($this->params->get('alert_text', ''));
+
 		if (empty($alertText)) {
 			// If it is empty (not specified), load the default alert from the language file.
 			$alertText = Text::_('PLG_SYSTEM_MEDIAGUARD_ALERT_PROTECTED');
 		}
-
 		if ($isConfigError) {
 			// Change the alert text to a failure message indicating configuration errors.
 			$alertText = Text::_('PLG_SYSTEM_MEDIAGUARD_DB_ERROR');
@@ -162,10 +182,10 @@ class Mediaguard extends CMSPlugin
 		// --- 8. DETERMINING USER IDENTITY AND PERMISSIONS (JOOMLA NATIVE ACL)
 
 		// Retrieve the user ID in Joomla.
-		$user = Factory::getApplication()->getIdentity();
+		$user = $this->getApplication()->getIdentity();
 
 		// Retrieve an array of groups to which the user belongs.
-		$userGroups = $user ? $user->getAuthorisedGroups() : array();
+		$userGroups = $user ? array_map('intval', $user->getAuthorisedGroups()) : [];
 
 		// Check if the user possesses native Joomla Super User permissions.
 		$isCoreAdmin = $user ? $user->authorise('core.admin') : false;
@@ -186,8 +206,10 @@ class Mediaguard extends CMSPlugin
 			'normalizedFolders' => $rawFoldersArray,
 			'currentUserGroups' => array_values($userGroups)
 		];
+
 		return $this->mgConfig;
 	}
+
 
 	// This function returns true if the user should be blocked, or false otherwise.
 	private function shouldBlockUser($isConfigError, $userGroups, $isCoreAdmin, array $allowedGroups): bool
@@ -195,6 +217,7 @@ class Mediaguard extends CMSPlugin
 		if ($isCoreAdmin === true) {
 			return false;
 		}
+
 		if ($isConfigError === true) {
 			return true;
 		}
@@ -208,6 +231,7 @@ class Mediaguard extends CMSPlugin
 		// If all user groups have been checked and none are on the whitelist -> apply a block!
 		return true;
 	}
+
 
 	// This function returns true if the current folder is a protected folder, or false otherwise.
 	// Analysis is based on the folder path provided in the request URL (via the $input object) and the array of protected folders from $mgConfig.
@@ -224,57 +248,65 @@ class Mediaguard extends CMSPlugin
 		}
 
 		if (!empty($rawUrlPath) && is_string($rawUrlPath)) {
-			$rawPath = urldecode($rawUrlPath);
-			$decoded = base64_decode($rawPath, true);
 
+			$rawPath = urldecode($rawUrlPath);
+
+			$decoded = base64_decode($rawPath, true);
 			if ($decoded !== false && base64_encode($decoded) === $rawPath) {
 				$rawPath = $decoded;
 			}
+
 			$normalizedPath = str_replace('\\', '/', $rawPath);
 
 			// Normalize the path according to the standard used throughout the plugin for case-insensitive path comparison (following Joomla's logic: 'Articles' and 'articles' are the same folder).
 			$normalizedPathLower = strtolower(trim($normalizedPath));
 
-			// Determine whether the request targets a file or a folder.
-			$isTargetAFile = (strpos(basename($normalizedPathLower), '.') !== false);
+			// Ensure a slash always follows the adapter colon (e.g., convert "local-images:file.jpg" to "local-images:/file.jpg") to prevent bypasses via crafted API requests without a slash.
+			$normalizedPathLower = preg_replace('/^([a-z0-9_-]+):(?!\/)/', '$1:/', $normalizedPathLower);
 
-			// If it is a file, remove the filename, leaving only the parent directory (dirname) for verification.
-			if ($isTargetAFile) {
-				$normalizedPathLower = dirname($normalizedPathLower);
+
+			// Build a 1- or 2-element list of paths to check: the exact target itself and (if nested) its immediate parent directory.
+			// This prevents bypasses when a folder name contains a dot (e.g., "backup.2026") while still checking the containing folder when the target is a file.
+			$pathsToCheck = [$normalizedPathLower];
+
+			if (strpos($normalizedPathLower, '/') !== false) {
+				$parentDir = dirname($normalizedPathLower);
+				if ($parentDir !== '.' && $parentDir !== '') {
+					$pathsToCheck[] = $parentDir;
+				}
 			}
 
 			// Retrieve the previously mapped list of protected folders from the $mgConfig class array stored in RAM.
 			$protectedFoldersList = isset($this->mgConfig['normalizedFolders']) ? $this->mgConfig['normalizedFolders'] : array();
 
 			// Identify the HTTP method of the REST request (PUT / DELETE / POST).
-			$httpMethod = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+			$httpMethod = $input->getMethod();
 
 			// Iterate through the list of protected folders and check if any of them match the path of the current folder from the request.
 			foreach ($protectedFoldersList as $protectedFolder) {
 				$patternLower = strtolower(trim($protectedFolder));
+				// Build the child prefix: if the pattern ends with a colon (root adapter, e.g., "local-images:"), match anything after the colon; otherwise require a trailing slash ("/").
+				$childPrefix = (substr($patternLower, -1) === ':') ? $patternLower : $patternLower . '/';
 
-				// Check for a match: is the current folder identical to a protected one, is it a subdirectory (child) of a protected one, or is it a protected root directory?
-				$isChildOrEqual = ($normalizedPathLower === $patternLower ||
-								   strpos($normalizedPathLower, $patternLower . '/') === 0 ||
-								   $normalizedPathLower === rtrim($patternLower, ':'));
+				foreach ($pathsToCheck as $candidatePath) {
+					// Check for a match: is the current folder identical to a protected one, is it a subdirectory/file (child) of a protected one, or is it a protected root directory?
+					$isChildOrEqual = ($candidatePath === $patternLower ||
+									   strpos($candidatePath, $childPrefix) === 0 ||
+									   $candidatePath === rtrim($patternLower, ':'));
 
-				// FULL PROTECTION: The user is located within a protected folder or any of its subdirectories (children).
-				if ($isChildOrEqual) {
-					return true;
+					// FULL PROTECTION: The user is located within a protected folder or any of its subdirectories (children).
+					if ($isChildOrEqual) {
+						return true;
+					}
 				}
 
 				// Since it is not a protected folder, continue checking for a match: is the folder a parent of a protected folder (i.e., part of the path leading to it)?
+				$isParentFolder = (strpos($patternLower, $normalizedPathLower . '/') === 0);
 
-				// LOGICAL SAFEGUARD: A file can never act as a parent directory.
-				// If the request target is a file, skip it! A file located outside a protected zone is never considered protected.
-				if (!$isTargetAFile) {
-					$isParentFolder = (strpos($patternLower, $normalizedPathLower . '/') === 0);
-
-					// PARTIAL PROTECTION (PARENT): The user is located in one of the parent folders on the path to a protected folder.
-					if ($isParentFolder) {
-						if ($httpMethod === 'DELETE' || $httpMethod === 'PUT') {
+				// PARTIAL PROTECTION (PARENT): The user is located in one of the parent folders on the path to a protected folder.
+				if ($isParentFolder) {
+					if ($httpMethod === 'DELETE' || $httpMethod === 'PUT') {
 							return true;
-						}
 					}
 				}
 			}
@@ -282,8 +314,9 @@ class Mediaguard extends CMSPlugin
 		return $matched;
 	}
 
-	// Joomla system plugin event - this function intercepts all data modification methods (POST, DELETE, PATCH, PUT) and blocks access to protected zones.
-	public function onAfterInitialise()
+
+	// Joomla system plugin - this function intercepts all data modification methods (POST, DELETE, PATCH, PUT) and blocks access to protected zones.
+	public function onAfterRoute()
 	{
 		$app = $this->getApplication();
 		$input = $app->getInput();
@@ -294,7 +327,7 @@ class Mediaguard extends CMSPlugin
 		}
 
 		// Load the plugin's local language file.
-		$lang = Factory::getLanguage();
+		$lang = $this->getApplication()->getLanguage();
 		$lang->load('plg_system_mediaguard', JPATH_PLUGINS . '/system/mediaguard', $lang->getTag(), true);
 
 		// Load the plugin configuration and calculate the necessary control parameters.
@@ -329,6 +362,7 @@ class Mediaguard extends CMSPlugin
 				if (ob_get_contents()) {
 					ob_end_clean();
 				}
+
 				header('Content-Type: application/json; charset=utf-8');
 				$app->setHeader('status', '403 Forbidden', true);
 				http_response_code(403);
@@ -343,7 +377,7 @@ class Mediaguard extends CMSPlugin
 		}
 	}
 
-	// Joomla system plugin event – this function loads CSS and JS files, and retrieves parameters—stored in the $myConfig array, that control the display of the Media Manager's visual protection, passing them to the JS file.
+	// Joomla system plugin – this function loads CSS and JS files, and retrieves parameters—stored in the $this->mgConfig array, that control the display of the Media Manager's visual protection, passing them to the JS file.
 	public function onBeforeCompileHead()
 	{
 		$app = $this->getApplication();
@@ -379,7 +413,8 @@ class Mediaguard extends CMSPlugin
 	// This function retrieves the prepared, cached data from the $this->mgConfig array and injects it into the JavaScript code as a global window.MediaGuardConfig object.
 	private function injectMediaGuardToFrontend()
 	{
-		$doc = Factory::getApplication()->getDocument();
+		$doc = $this->getApplication()->getDocument();
+
 		$doc->addScriptDeclaration("
 			window.MediaGuardConfig = {
 				isDebugger: " . ($this->mgConfig['isDebugger'] ? 'true' : 'false') . ",
