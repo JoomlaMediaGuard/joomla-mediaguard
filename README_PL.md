@@ -21,49 +21,49 @@ Zbudowany ściśle w oparciu o nowoczesną architekturę obiektową **PSR-4**, w
 ## 📸 Zrzuty ekranu
 
 ### 1. Panel konfiguracji dodatku
-![Panel konfiguracji dodatku](doc/images/1-configuration-110.png)
+![Panel konfiguracji dodatku](docs/images/1-configuration-110.png)
 *Widok panelu administracyjnego wtyczki MediaGuard.*
 
 ---
 
 ### 2. Frontend – Menedżer Mediów – Widok siatki (Katalog główny)
-![Frontend - Menedżer Mediów - Widok siatki](doc/images/2-folder-images-grid.png)
+![Frontend - Menedżer Mediów - Widok siatki](docs/images/2-folder-images-grid.png)
 *Frontend – Media Manager – widok siatki. Folder głównny `images` zawierający foldery wolne, chronione (kłódka) oraz leżące na ścieżce do folderu chronionego (tarcza).*
 
 ---
 
 ### 3. Frontend – Menedżer Mediów – Widok siatki (Folder chroniony)
-![Frontend - Menedżer Mediów - Widok siatki (Folder chroniony)](doc/images/3-protected-folder-grid.png)
+![Frontend - Menedżer Mediów - Widok siatki (Folder chroniony)](docs/images/3-protected-folder-grid.png)
 *Frontend – Media Manager – widok siatki. Folder chroniony `headers`. Brak przycisków akcji – zamiast nich wyświetlana jest treść komunikatu o nałożonej ochronie. Wszystkie foldery i pliki wewnątrz folderu chronionego również są chronione.*
 
 ---
 
 ### 4. Frontend – Menedżer Mediów – Widok siatki (Korytarz dostępu / Folder nadrzędny)
-![Frontend - Menedżer Mediów - Widok siatki (Folder nadrzędny)](doc/images/4-parents-folder-grid.png)
+![Frontend - Menedżer Mediów - Widok siatki (Folder nadrzędny)](docs/images/4-parents-folder-grid.png)
 *Frontend – Media Manager – widok siatki. Folder `sampledata` leżący na ścieżce do folderu chronionego `cassiopeia`. Pozostałe foldery i pliki wewnątrz niego nie są chronione.*
 
 ---
 
 ### 5. Frontend – Menedżer Mediów – Widok listy (Katalog główny)
-![Frontend - Menedżer Mediów - Widok listy](doc/images/5-folder-images-list.png)
+![Frontend - Menedżer Mediów - Widok listy](docs/images/5-folder-images-list.png)
 *Frontend – Media Manager – widok listy. Folder głównny `images` zawierający foldery wolne, chronione (kłódka) oraz leżące na ścieżce do folderu chronionego (tarcza).*
 
 ---
 
 ### 6. Frontend – Menedżer Mediów – Widok listy (Folder chroniony)
-![Frontend - Menedżer Mediów - Widok listy (Folder chroniony)](doc/images/6-protected-folder-list.png)
+![Frontend - Menedżer Mediów - Widok listy (Folder chroniony)](docs/images/6-protected-folder-list.png)
 *Frontend – Media Manager – widok listy. Folder chroniony `headers`. Brak przycisków akcji – zamiast nich wyświetlana jest treść komunikatu o nałożonej ochronie. Wszystkie foldery i pliki wewnątrz folderu chronionego również są chronione.*
 
 ---
 
 ### 7. Backend – Menedżer Mediów – Widok siatki (Zaplecze)
-![Backend - Menedżer Mediów - Widok siatki](doc/images/7-folder-images-backend.png)
+![Backend - Menedżer Mediów - Widok siatki](docs/images/7-folder-images-backend.png)
 *Backend – Media Manager – widok siatki. Folder głównny `images` zawierający foldery wolne, chronione (kłódka) oraz leżące na ścieżce do folderu chronionego (tarcza).*
 
 ---
 
 ### 8. Porównanie menu kontekstowego (5 stanów elementów)
-![Porównanie menu kontekstowego](doc/images/8-details.png)
+![Porównanie menu kontekstowego](docs/images/8-details.png)
 *Menu rozwijane dla pięciu typów elementów:*
 1. *Folder wolny (wszystkie opcje dostępne)*
 2. *Folder chroniony (kłódka – brak opcji menu)*

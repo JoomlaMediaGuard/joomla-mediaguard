@@ -21,49 +21,49 @@ Engineered strictly around the **PSR-4** object-oriented architecture, Dependenc
 ## 📸 Screenshots
 
 ### 1. Plugin Configuration Panel
-![Plugin Configuration Panel](doc/images/1-configuration-110.png)
+![Plugin Configuration Panel](docs/images/1-configuration-110.png)
 *Administrator configuration panel of the MediaGuard plugin.*
 
 ---
 
 ### 2. Frontend Media Manager – Grid View (Root Directory)
-![Frontend Media Manager - Grid View](doc/images/2-folder-images-grid.png)
+![Frontend Media Manager - Grid View](docs/images/2-folder-images-grid.png)
 *Frontend - Media Manager - Grid View. The root `images` folder containing unprotected folders, protected folders (padlock), and parent corridor folders on the path to a protected directory (shield).*
 
 ---
 
 ### 3. Frontend Media Manager – Grid View (Protected Folder)
-![Frontend Media Manager - Protected Folder Grid View](doc/images/3-protected-folder-grid.png)
+![Frontend Media Manager - Protected Folder Grid View](docs/images/3-protected-folder-grid.png)
 *Frontend - Media Manager - Grid View. Protected `headers` folder. Action buttons are removed and replaced with the protection warning message. All subfolders and files inside a protected folder are also protected.*
 
 ---
 
 ### 4. Frontend Media Manager – Grid View (Access Corridor / Parent Folder)
-![Frontend Media Manager - Parent Folder Grid View](doc/images/4-parents-folder-grid.png)
+![Frontend Media Manager - Parent Folder Grid View](docs/images/4-parents-folder-grid.png)
 *Frontend - Media Manager - Grid View. The `sampledata` folder lying on the path to the protected `cassiopeia` folder. Remaining folders and files inside remain unprotected.*
 
 ---
 
 ### 5. Frontend Media Manager – List View (Root Directory)
-![Frontend Media Manager - List View](doc/images/5-folder-images-list.png)
+![Frontend Media Manager - List View](docs/images/5-folder-images-list.png)
 *Frontend - Media Manager - List View. The root `images` folder containing unprotected folders, protected folders (padlock), and parent corridor folders on the path to a protected directory (shield).*
 
 ---
 
 ### 6. Frontend Media Manager – List View (Protected Folder)
-![Frontend Media Manager - Protected Folder List View](doc/images/6-protected-folder-list.png)
+![Frontend Media Manager - Protected Folder List View](docs/images/6-protected-folder-list.png)
 *Frontend - Media Manager - List View. Protected `headers` folder. Action buttons are removed and replaced with the protection warning message. All subfolders and files inside a protected folder are also protected.*
 
 ---
 
 ### 7. Backend Media Manager – Grid View (Administrator)
-![Backend Media Manager - Grid View](doc/images/7-folder-images-backend.png)
+![Backend Media Manager - Grid View](docs/images/7-folder-images-backend.png)
 *Backend - Media Manager - Grid View. The root `images` folder containing unprotected folders, protected folders (padlock), and parent corridor folders on the path to a protected directory (shield).*
 
 ---
 
 ### 8. Context Action Menu Comparison (5 States)
-![Context Action Menu Comparison](doc/images/8-details.png)
+![Context Action Menu Comparison](docs/images/8-details.png)
 *Dropdown context action menu for five item types:*
 1. *Unprotected folder (all options available)*
 2. *Protected folder (padlock - no menu options)*
